@@ -1,13 +1,13 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "../scss/main.scss";
-import { render, renderError, renderMassage } from "./modules/render";
+import { render, renderError, renderMassage } from "./modules/Render";
 
 import { UserServices } from "./modules/UserServices";
-import { editUser } from "./modules/editUser";
-import { removeUser } from "./modules/removeUser";
-import { checkedStatus } from "./modules/checkedStatus";
-import { selectTable } from "./modules/selectTable";
+import { editUser } from "./modules/EditUser";
+import { removeUser } from "./modules/RemoveUser";
+import { checkedStatus } from "./modules/CheckedStatus";
+import { selectTable } from "./modules/SelectTable";
 
 const userServices = new UserServices();
 let usersState = [];
@@ -29,8 +29,17 @@ const init = async () => {
 
 const { startEdit, handleUserRemoved } = editUser(userServices, {
   onUserAdded: (createdUser) => {
+    const btnGroup = document.querySelector(".btn-group");
+    btnGroup.querySelectorAll("button").forEach((b) => {
+      b.classList.remove("active");
+      if (b.id === "btn-isAll") {
+        b.classList.add("active");
+      }
+    });
+
     usersState.push(createdUser);
-    render(usersState);
+    // render(usersState);
+    init();
   },
   onUserUpdated: (updatedUser) => {
     usersState = usersState.map((user) =>

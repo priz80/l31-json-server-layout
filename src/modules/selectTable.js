@@ -16,8 +16,6 @@ export const selectTable = (userServices, selectt) => {
     btn.classList.add("active");
 
     // Сброс формы
-    // form.reset();
-    // form.querySelector('button[type="submit"]').textContent = "Сохранить";
     resetForm();
 
     selectState = await userServices.getUsers();
