@@ -36,7 +36,7 @@ module.exports = (env, argv) => {
         watch: false,
       },
       port: 8080,
-      open: true,
+      open: false,
       hot: true,
       watchFiles: ["index.html"],
       proxy: [
