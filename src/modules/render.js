@@ -1,5 +1,5 @@
 export const render = (users) => {
-  const tbody = document.getElementById("table-body"); // укажите ваш селектор tbody
+  const tbody = document.getElementById("table-body");
 
   tbody.innerHTML = users
     .map(

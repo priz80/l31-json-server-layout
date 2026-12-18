@@ -8,6 +8,7 @@ import { editUser } from "./modules/EditUser";
 import { removeUser } from "./modules/RemoveUser";
 import { checkedStatus } from "./modules/CheckedStatus";
 import { selectTable } from "./modules/SelectTable";
+import { findUser } from "./modules/FindUser";
 
 const userServices = new UserServices();
 let usersState = [];
@@ -73,4 +74,12 @@ selectTable(userServices, (selectState) => {
   return;
 });
 
+findUser(userServices, (filtered) => {
+  usersState = filtered;
+  render(usersState);
+  return;
+});
+
 init();
+
+

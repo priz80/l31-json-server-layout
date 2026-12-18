@@ -13,6 +13,20 @@
       "children": true,
       "access": false,
       "id": "pd-fx9TMBaQ"
+    },
+    {
+      "name": "Max",
+      "email": "priz8090@gmail.com",
+      "children": false,
+      "access": false,
+      "id": "LOhfzbfiZgw"
+    },
+    {
+      "name": "zdzsd",
+      "email": "priz8090@gmail.com",
+      "children": false,
+      "access": false,
+      "id": "k44taFAzH4M"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
