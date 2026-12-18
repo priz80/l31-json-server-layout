@@ -4,3 +4,5 @@ css/
 db/db.json
 .vscode/
 .DS_Store
+css.back/main.css.map
+css.back/main.css
