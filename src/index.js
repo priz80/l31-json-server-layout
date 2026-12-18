@@ -4,11 +4,11 @@ import "../scss/main.scss";
 import { render, renderError, renderMassage } from "./modules/Render";
 
 import { UserServices } from "./modules/UserServices";
-import { editUser } from "./modules/EditUser";
+import { editUserList } from "./modules/EditUserList";
 import { removeUser } from "./modules/RemoveUser";
-import { checkedStatus } from "./modules/CheckedStatus";
-import { selectTable } from "./modules/SelectTable";
-import { findUser } from "./modules/FindUser";
+import { checkedAccessStatus } from "./modules/CheckedAccessStatus";
+import { selectUserList } from "./modules/SelectUserList";
+import { findUserName } from "./modules/FindUserName";
 
 const userServices = new UserServices();
 let usersState = [];
@@ -28,7 +28,7 @@ const init = async () => {
   }
 };
 
-const { startEdit, handleUserRemoved } = editUser(userServices, {
+const { startEdit, handleUserRemoved } = editUserList(userServices, {
   onUserAdded: (createdUser) => {
     const btnGroup = document.querySelector(".btn-group");
     btnGroup.querySelectorAll("button").forEach((b) => {
@@ -63,23 +63,21 @@ removeUser(
   },
 );
 
-checkedStatus(userServices, (checkId, newAccess) => {
+checkedAccessStatus(userServices, (checkId, newAccess) => {
   const user = usersState.find((user) => user.id === checkId);
   if (user) user.access = newAccess;
 });
 
-selectTable(userServices, (selectState) => {
+selectUserList(userServices, (selectState) => {
   usersState = selectState;
   render(usersState);
   return;
 });
 
-findUser(userServices, (filtered) => {
+findUserName(userServices, (filtered) => {
   usersState = filtered;
   render(usersState);
   return;
 });
 
 init();
-
-

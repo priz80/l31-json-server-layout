@@ -19,8 +19,6 @@ export const removeUser = (userServices, removUser, editId) => {
       await userServices.deleteUser(id);
       removUser(id);
       // Сброс формы
-      // form.reset();
-      // form.querySelector('button[type="submit"]').textContent = "Сохранить";
       resetForm();
     } catch (error) {
       console.error("Не удалось удалить пользователя:", error.message);
