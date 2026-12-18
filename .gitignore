@@ -1,5 +1,6 @@
-/node_modules
-package-lock.json
-db/db.json
+node_modules/
 dist/
-/db
+css/
+db/db.json
+.vscode/
+.DS_Store
