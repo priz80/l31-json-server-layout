@@ -1,4 +1,4 @@
-import { resetForm } from "./ResetForm";
+import { resetForm, resetInput } from "./ResetInputs";
 
 export const editUser = (userServices, { onUserAdded, onUserUpdated }) => {
   const form = document.querySelector("form");
@@ -12,6 +12,7 @@ export const editUser = (userServices, { onUserAdded, onUserUpdated }) => {
   const resetFormMode = () => {
     editingId = null;
     resetForm();
+    resetInput();
   };
 
   form.addEventListener("submit", async (e) => {

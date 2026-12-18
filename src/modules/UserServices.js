@@ -8,13 +8,16 @@ export class UserServices {
 
   // Единый приватный метод для всех HTTP-запросов
   async #request(endpoint, options = {}) {
-    const response = await fetch(`${this.#baseUrl}${endpoint}`, {
-      headers: {
-        "Content-Type": "application/json",
-        ...options.headers,
+    const response = await fetch(
+      `${this.#baseUrl}${endpoint}`,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          ...options.headers,
+        },
+        ...options,
       },
-      ...options,
-    });
+    );
 
     // fetch не считает статусы 404 или 500 ошибкой, поэтому проверяем вручную
     if (!response.ok) {

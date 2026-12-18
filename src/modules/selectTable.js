@@ -1,5 +1,5 @@
 // const form = document.querySelector("form");
-import { resetForm } from "./ResetForm";
+import { resetForm, resetInput } from "./ResetInputs";
 let selectState = [];
 
 export const selectTable = (userServices, selectt) => {
@@ -17,6 +17,7 @@ export const selectTable = (userServices, selectt) => {
 
     // Сброс формы
     resetForm();
+    resetInput();
 
     selectState = await userServices.getUsers();
 

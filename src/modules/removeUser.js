@@ -1,5 +1,5 @@
 // const form = document.querySelector("form");
-import { resetForm } from "./ResetForm";
+import { resetForm } from "./ResetInputs";
 
 export const removeUser = (userServices, removUser, editId) => {
   const tableBody = document.getElementById("table-body");
