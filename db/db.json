@@ -2,31 +2,24 @@
   "users": [
     {
       "name": "Igor",
-      "email": "priz8090@gmail.com",
+      "email": "igor@igor.com",
       "children": false,
       "access": true,
       "id": "eV7xEaRJ95U"
     },
     {
       "name": "Alex",
-      "email": "priz8090@gmail.com",
+      "email": "alex@alex.com",
       "children": true,
       "access": false,
       "id": "pd-fx9TMBaQ"
     },
     {
       "name": "Max",
-      "email": "priz8090@gmail.com",
+      "email": "max@max.com",
       "children": false,
       "access": false,
       "id": "LOhfzbfiZgw"
-    },
-    {
-      "name": "zdzsd",
-      "email": "priz8090@gmail.com",
-      "children": false,
-      "access": false,
-      "id": "k44taFAzH4M"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
